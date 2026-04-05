@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="km">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sokran Shop</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-container">
+      <header>
+        <div class="brand">
+          <h1>ទំនិញបង់ប្រាក់</h1>
+          <p>Scan QR to pay with ACLEDA Bank</p>
+        </div>
+        <div class="tabs">
+          <button id="customer-tab" class="tab-button active">Customer</button>
+          <button id="admin-tab" class="tab-button">Admin</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="customer-view" class="view active">
+          <div class="shop-grid">
+            <div class="product-panel">
+              <div class="product-list" id="product-list"></div>
+            </div>
+
+            <div class="order-panel">
+              <div class="order-card">
+                <h2>Place Order</h2>
+                <div class="field">
+                  <label for="customer-name">Customer name</label>
+                  <input id="customer-name" type="text" placeholder="Enter your name" />
+                </div>
+
+                <div class="field">
+                  <label>Total</label>
+                  <div id="total-display" class="total-value">$0.00</div>
+                </div>
+
+                <button id="buy-button" class="primary-button">Buy and Pay</button>
+
+                <div id="payment-panel" class="payment-panel hidden">
+                  <h3>Receipt & Payment</h3>
+                  <div class="receipt-box" id="receipt-box"></div>
+                  <div class="qr-box">
+                    <div class="qr-title">ACLEDA Bank QR</div>
+                    <img src="acleda-qr.png" alt="ACLEDA QR code" class="qr-image" />
+                    <p>Scan this QR code to pay.</p>
+                  </div>
+                  <div class="field">
+                    <label for="payment-proof">Upload Payment Proof (Required)</label>
+                    <input type="file" id="payment-proof" accept="image/*" required />
+                    <small>Take a photo of your payment confirmation from ACLEDA app</small>
+                  </div>
+                  <button id="confirm-paid-button" class="primary-button">Confirm Payment Received</button>
+                  <div id="payment-note" class="note"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin-view" class="view">
+          <div class="admin-header">
+            <h2>Admin Dashboard</h2>
+            <button id="refresh-orders" class="secondary-button">Refresh Orders</button>
+          </div>
+          <div id="admin-orders"></div>
+          <div id="admin-empty" class="empty-message hidden">No orders yet.</div>
+        </section>
+      </main>
+
+      <!-- Image Modal -->
+      <div id="image-modal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <img id="modal-image" src="" alt="Payment proof" />
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
